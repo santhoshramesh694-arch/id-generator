@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- QRCode -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="form-container">
+
+        <h2>ID Card Generator</h2>
+
+        <div class="input-group">
+            <label>Organization Name</label>
+            <input type="text" id="orgName" placeholder="ABC College">
+        </div>
+
+        <div class="input-group">
+            <label>Organization Logo</label>
+            <input type="file" id="logoUpload" accept="image/*">
+        </div>
+
+        <div class="input-group">
+            <label>Passport Size Photo</label>
+            <input type="file" id="photoUpload" accept="image/*">
+        </div>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name">
+        </div>
+
+        <div class="input-group">
+            <label>Gender</label>
+            <select id="gender">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Age</label>
+            <input type="number" id="age">
+        </div>
+
+        <div class="input-group">
+            <label>Father's Name</label>
+            <input type="text" id="father">
+        </div>
+
+        <div class="input-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob">
+        </div>
+
+        <div class="input-group">
+            <label>Blood Group</label>
+            <select id="blood">
+                <option value="">Select</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Study / Department</label>
+            <input type="text" id="study">
+        </div>
+
+        <div class="input-group">
+            <label>Address</label>
+            <textarea id="address"></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Mobile</label>
+            <input type="tel" id="mobile">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email">
+        </div>
+
+        <div class="input-group">
+            <label>Valid Until</label>
+            <input type="date" id="valid">
+        </div>
+
+        <div class="buttons">
+            <button type="button" id="generateBtn">Generate</button>
+            <button type="button" id="downloadBtn">Download PNG</button>
+            <button type="button" id="printBtn">Print</button>
+            <button type="button" id="resetBtn">Reset</button>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="preview-container">
+
+        <div class="id-card" id="idCard">
+
+            <div class="card-header">
+                <img src="logo.png" id="logoPreview" class="logo">
+                <h2 id="orgPreview">Organization Name</h2>
+                <p>STUDENT ID CARD</p>
+            </div>
+
+            <div class="photo-section">
+                <img src="default-avatar.png" id="photoPreview">
+            </div>
+
+            <div class="details">
+
+                <p><strong>ID :</strong> <span id="idNumber">ID202600001</span></p>
+
+                <p><strong>Name :</strong>
+                    <span id="previewName">-</span>
+                </p>
+
+                <p><strong>Gender :</strong>
+                    <span id="previewGender">-</span>
+                </p>
+
+                <p><strong>Age :</strong>
+                    <span id="previewAge">-</span>
+                </p>
+
+                <p><strong>Father :</strong>
+                    <span id="previewFather">-</span>
+                </p>
+
+                <p><strong>DOB :</strong>
+                    <span id="previewDob">-</span>
+                </p>
+
+                <p><strong>Blood :</strong>
+                    <span id="previewBlood">-</span>
+                </p>
+
+                <p><strong>Study :</strong>
+                    <span id="previewStudy">-</span>
+                </p>
+
+                <p><strong>Address :</strong>
+                    <span id="previewAddress">-</span>
+                </p>
+
+                <p><strong>Mobile :</strong>
+                    <span id="previewMobile">-</span>
+                </p>
+
+                <p><strong>Email :</strong>
+                    <span id="previewEmail">-</span>
+                </p>
+
+                <p><strong>Valid :</strong>
+                    <span id="previewValid">-</span>
+                </p>
+
+            </div>
+
+            <div class="bottom">
+
+                <div id="qrcode"></div>
+
+                <div class="signature">
+                    <hr>
+                    <p>Authorized Signature</p>
+                </div>
+
+            </div>
+
+            <div class="footer">
+                <p>Professional ID Card Generator</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
